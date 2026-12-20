@@ -1,0 +1,3009 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>賽戦</title>
+  <link rel="stylesheet" href="saisen-ticket.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px 14px 36px;
+      background-color: #101915;
+      color: #e6efe9;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Hiragino Kaku Gothic ProN", "Yu Gothic", serif;
+      line-height: 1.65;
+    }
+
+    .screen {
+      display: none;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .screen.active {
+      display: block;
+    }
+
+    /* ==================== ホーム画面 ==================== */
+    .title-plate {
+      text-align: center;
+      padding: 28px 16px;
+      margin: 12px 0 26px;
+      border-top: 1px solid #3c6250;
+      border-bottom: 1px solid #3c6250;
+      background-color: #15221c;
+      user-select: none;
+      pointer-events: none;
+    }
+    .title-main {
+      font-size: 38px;
+      font-weight: bold;
+      letter-spacing: 14px;
+      padding-left: 14px;
+      color: #eef7f1;
+    }
+    .title-sub {
+      margin-top: 8px;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: #8ab09d;
+      font-family: sans-serif;
+    }
+
+    .home-menu-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+      background-color: #17261f;
+      color: #e8f2ec;
+      border: 1px solid #2f4f40;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 17px;
+      letter-spacing: 3px;
+      cursor: pointer;
+    }
+    .home-menu-btn:active {
+      background-color: #1f332a;
+      border-color: #679c82;
+    }
+    .menu-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .menu-arrow {
+      font-size: 14px;
+      color: #82ab97;
+      letter-spacing: 0;
+    }
+
+    /* 未読の赤い丸・未挑戦のNewバッジ */
+    .unread-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #e05a5a;
+      box-shadow: 0 0 6px rgba(224, 90, 90, 0.65);
+      vertical-align: middle;
+    }
+    .new-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background-color: #2e2412;
+      border: 1px solid #c99a45;
+      color: #f5e1a4;
+      font-family: sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      line-height: 1.3;
+    }
+    .card-right-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    /* 奥の院ボタン */
+    .admin-trigger-wrap {
+      margin-top: 24px;
+    }
+    .admin-trigger-btn {
+      width: 100%;
+      padding: 14px 16px;
+      background-color: #14211b;
+      color: #b7d6c6;
+      border: 1px solid #3b6350;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 15px;
+      letter-spacing: 4px;
+      cursor: pointer;
+    }
+    .admin-trigger-btn:active {
+      background-color: #1e3228;
+      color: #eef7f1;
+    }
+
+    /* ==================== 奥の院 禁忌の部屋（パスワード入力画面） ==================== */
+    .passgate-card {
+      margin-top: 12px;
+      padding: 26px 18px 24px;
+      background-color: #15221c;
+      border: 1px solid #385e4c;
+      border-radius: 6px;
+    }
+    .passgate-eyebrow {
+      text-align: center;
+      font-family: sans-serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: #8ab09d;
+      margin-bottom: 6px;
+    }
+    .passgate-title {
+      text-align: center;
+      font-size: 20px;
+      letter-spacing: 4px;
+      color: #eef7f1;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #294538;
+    }
+    .passgate-label {
+      display: block;
+      font-family: sans-serif;
+      font-size: 12px;
+      color: #b7d4c5;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .passgate-input {
+      width: 100%;
+      padding: 13px 14px;
+      background-color: #0d1612;
+      color: #f0f9f3;
+      border: 1px solid #446e5a;
+      border-radius: 4px;
+      font-family: sans-serif;
+      font-size: 16px;
+      letter-spacing: 3px;
+    }
+    .passgate-input:focus {
+      outline: none;
+      border-color: #82b89e;
+    }
+    .passgate-submit {
+      width: 100%;
+      margin-top: 14px;
+      padding: 14px 16px;
+      background-color: #1e362b;
+      color: #f0f9f3;
+      border: 1px solid #5d9479;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 16px;
+      letter-spacing: 4px;
+      cursor: pointer;
+    }
+    .passgate-submit:active {
+      background-color: #284739;
+    }
+    .passgate-error {
+      margin-top: 12px;
+      min-height: 20px;
+      font-family: sans-serif;
+      font-size: 12px;
+      color: #e6b585;
+      text-align: center;
+    }
+
+    /* 戻る操作 */
+    .nav-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .ghost-btn {
+      padding: 9px 14px;
+      background-color: #15221c;
+      color: #b7d4c5;
+      border: 1px solid #2e4d3e;
+      border-radius: 4px;
+      font-family: sans-serif;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .ghost-btn:active {
+      background-color: #1f332a;
+      color: #eef7f1;
+    }
+
+    .section-heading {
+      font-size: 15px;
+      letter-spacing: 4px;
+      color: #cbe3d7;
+      margin: 6px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #294538;
+    }
+
+    /* ==================== 舞台一覧・各舞台カード ==================== */
+    .stage-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      margin-bottom: 10px;
+      background-color: #16241d;
+      border: 1px solid #2c4a3c;
+      border-left: 3px solid #6b9e84;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .stage-card:active {
+      background-color: #1e3228;
+    }
+    .stage-card-title {
+      font-size: 16px;
+      color: #eef7f1;
+      letter-spacing: 2px;
+    }
+    .stage-cost-tag {
+      font-family: sans-serif;
+      font-size: 11px;
+      color: #b7d6c6;
+      padding: 3px 9px;
+      border: 1px solid #3f6955;
+      border-radius: 3px;
+      background-color: #122019;
+      white-space: nowrap;
+      letter-spacing: 1px;
+    }
+    .stage-badge {
+      font-family: sans-serif;
+      font-size: 11px;
+      color: #9dc2af;
+      padding: 4px 10px;
+      border: 1px solid #355948;
+      border-radius: 3px;
+      background-color: #111d17;
+      white-space: nowrap;
+    }
+    .stage-badge.cleared {
+      color: #e4f7e8;
+      border-color: #6ba386;
+      background-color: #213b2e;
+    }
+
+    /* 押せない（未定）カード */
+    .stage-card.locked-undecided {
+      opacity: 0.55;
+      border-left-color: #466355;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* 天霊の聖域：太陽・月の消滅エリア */
+    .eclipse-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #294538;
+    }
+    .stage-card.eclipse-card {
+      border-left-color: #9bb88c;
+      background-color: #182720;
+    }
+
+    /* ==================== キャラリスト画面 ==================== */
+    .chara-list-frame {
+      background-color: #15221c;
+      border: 1px solid #2e4d3e;
+      border-radius: 6px;
+      padding: 16px 14px;
+    }
+    .chara-entry-card {
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      background-color: #111c17;
+      border: 1px solid #2c4a3c;
+      border-left: 3px solid #6b9e84;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .chara-entry-card.is-selected {
+      border-color: #7eb59b;
+      background-color: #192b23;
+    }
+    .chara-entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .chara-entry-name {
+      font-size: 16px;
+      color: #eef7f1;
+      letter-spacing: 2px;
+      font-weight: 600;
+    }
+    .chara-entry-sub {
+      font-family: sans-serif;
+      font-size: 11px;
+      color: #9ac0ad;
+      margin-top: 4px;
+    }
+    .chara-detail-panel {
+      margin-top: 14px;
+      padding: 14px;
+      background-color: #101915;
+      border: 1px solid #355948;
+      border-radius: 5px;
+    }
+    .chara-detail-title {
+      font-size: 16px;
+      color: #eef7f1;
+      letter-spacing: 2px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #253e32;
+    }
+    .chara-stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: sans-serif;
+      font-size: 12px;
+      color: #cbe3d7;
+      padding: 4px 0;
+    }
+    .chara-skill-box {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #294538;
+      font-family: sans-serif;
+      font-size: 12px;
+      color: #b7d1c4;
+    }
+    .chara-action-pair {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .chara-kenjo-btn {
+      flex: 1;
+      padding: 11px 12px;
+      background-color: #2b2314;
+      color: #f3dc9e;
+      border: 1px solid #9e7d3b;
+      border-radius: 4px;
+      font-family: sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+    .chara-kenjo-btn:active {
+      background-color: #3a2f1b;
+    }
+    .chara-train-btn {
+      flex: 1;
+      padding: 11px 12px;
+      background-color: #1b2e25;
+      color: #b7d6c6;
+      border: 1px solid #3e6955;
+      border-radius: 4px;
+      font-family: sans-serif;
+      font-size: 13px;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+    .chara-train-btn:active {
+      background-color: #253d32;
+    }
+    .chara-feedback-msg {
+      margin-top: 10px;
+      min-height: 18px;
+      font-family: sans-serif;
+      font-size: 12px;
+      color: #e8cf8e;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .chara-feedback-msg.is-fading {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    /* ==================== 新縁亭画面 ==================== */
+    .shinentei-frame {
+      background-color: #15221c;
+      border: 1px solid #2e4d3e;
+      border-radius: 6px;
+      padding: 16px 14px;
+    }
+    .shinentei-cp-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      background-color: #101915;
+      border: 1px solid #466e5a;
+      border-radius: 4px;
+      font-family: sans-serif;
+      font-size: 13px;
+      color: #cbe3d7;
+    }
+    .shinentei-cp-box strong {
+      font-size: 16px;
+      color: #f0d797;
+      letter-spacing: 1px;
+    }
+    .shinentei-note {
+      font-family: sans-serif;
+      font-size: 12px;
+      color: #9ac0ad;
+      margin-bottom: 14px;
+    }
+    .shinentei-undecided-btn {
+      width: 100%;
+      padding: 14px 16px;
+      background-color: #1b2e25;
+      color: #eef7f1;
+      border: 1px solid #43705a;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 16px;
+      letter-spacing: 6px;
+      cursor: pointer;
+    }
+    .shinentei-undecided-btn:active {
+      background-color: #253d32;
+    }
+
+    /* ==================== その他・設定（情報初期化・長押し） ==================== */
+    .settings-panel {
+      margin-top: 8px;
+      margin-bottom: 12px;
+      padding: 14px;
+      background-color: #15221c;
+      border: 1px solid #2e4d3e;
+      border-radius: 6px;
+    }
+    .reset-hold-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 15px 16px;
+      background-color: #241716;
+      color: #f3c2b8;
+      border: 1px solid #8f4942;
+      border-radius: 5px;
+      font-family: sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+    .reset-hold-btn span {
+      position: relative;
+      z-index: 1;
+    }
+    .reset-hold-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background-color: rgba(196, 76, 65, 0.45);
+      pointer-events: none;
+      transition: none;
+    }
+    .reset-status-msg {
+      margin-top: 10px;
+      min-height: 18px;
+      font-family: sans-serif;
+      font-size: 12px;
+      color: #e6b585;
+    }
+
+    /* ==================== バトル画面 ==================== */
+    .panel {
+      background-color: #16241d;
+      border: 1px solid #2c4a3c;
+      border-radius: 6px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+    .battle-heading {
+      text-align: center;
+      font-size: 18px;
+      letter-spacing: 4px;
+      color: #eef7f1;
+      margin: 4px 0 14px;
+    }
+    .bar-track {
+      background-color: #0c1310;
+      height: 12px;
+      border-radius: 2px;
+      overflow: hidden;
+      margin: 7px 0;
+      border: 1px solid #274235;
+    }
+    .enemy-fill {
+      background-color: #b54b4b;
+      height: 100%;
+      width: 100%;
+      transition: width 0.25s ease;
+    }
+    .party-fill {
+      background-color: #4f9672;
+      height: 100%;
+      width: 100%;
+      transition: width 0.25s ease;
+    }
+
+    /* 敵状態ロゴ（同化しない灰青・真耐久は銅〜焦げ橙系） */
+    .enemy-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      font-family: sans-serif;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      background-color: #13221b;
+      color: #9ed4b8;
+      border: 1px solid #355948;
+    }
+    .status-badge.endure-badge {
+      background-color: #172530;
+      color: #9ec5de;
+      border-color: #4b7996;
+      font-weight: 600;
+    }
+    .status-badge.true-endure-badge {
+      background-color: #2b1e16;
+      color: #e5a673;
+      border-color: #9c6338;
+      font-weight: 600;
+    }
+
+    .party-row {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .chara-slot {
+      flex: 1;
+      background-color: #14211b;
+      border: 1px solid #325444;
+      border-radius: 4px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 12px;
+      color: #e1ede7;
+    }
+    .cmd-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .cmd-btn {
+      flex: 1;
+      padding: 14px 10px;
+      background-color: #1b2e25;
+      color: #eef7f1;
+      border: 1px solid #45735d;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 15px;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+    .cmd-btn:active {
+      background-color: #253d32;
+    }
+    .battle-log {
+      background-color: #0d1411;
+      border: 1px solid #253e32;
+      border-radius: 4px;
+      padding: 10px 12px;
+      height: 140px;
+      overflow-y: auto;
+      font-family: sans-serif;
+      font-size: 12px;
+      color: #b7d1c4;
+      line-height: 1.6;
+    }
+
+    /* ==================== 我茶（ガチャ）画面＆和の演出 ==================== */
+    .gacha-frame {
+      background-color: #15221c;
+      border: 1px solid #2e4d3e;
+      border-radius: 6px;
+      padding: 18px 15px;
+    }
+    .gacha-heading {
+      text-align: center;
+      font-size: 20px;
+      letter-spacing: 6px;
+      color: #eef7f1;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #284235;
+    }
+    .gacha-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: sans-serif;
+      font-size: 13px;
+      color: #9dc0ae;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #233b2f;
+    }
+    .gacha-meta strong {
+      color: #eef7f1;
+      font-weight: 600;
+    }
+    .gacha-ticket-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: sans-serif;
+      font-size: 12px;
+      color: #b7d6c6;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      background-color: #101915;
+      border: 1px solid #355948;
+      border-radius: 4px;
+    }
+    .gacha-actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .gacha-btn {
+      flex: 1;
+      padding: 14px 8px;
+      background-color: #1b2e25;
+      color: #eef7f1;
+      border: 1px solid #43705a;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 14px;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+    .gacha-btn:active {
+      background-color: #253d32;
+    }
+
+    @keyframes waInkReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+        filter: brightness(0.75);
+      }
+      60% {
+        opacity: 1;
+        filter: brightness(1.08);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: brightness(1);
+      }
+    }
+
+    .wa-gacha-stage {
+      position: relative;
+      margin-top: 8px;
+      padding: 16px 14px;
+      background: radial-gradient(circle at 50% 0%, rgba(114, 173, 145, 0.16), rgba(14, 23, 19, 0.96) 72%);
+      border: 1px solid #487560;
+      border-radius: 6px;
+      box-shadow: inset 0 0 22px rgba(8, 15, 12, 0.75), 0 0 14px rgba(92, 152, 124, 0.14);
+      animation: waInkReveal 0.42s ease-out;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .wa-gacha-stage.is-fading {
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+    }
+    .wa-gacha-seal-top {
+      text-align: center;
+      font-family: sans-serif;
+      font-size: 10px;
+      letter-spacing: 5px;
+      color: #c5b47c;
+      margin-bottom: 6px;
+    }
+    .wa-gacha-banner {
+      text-align: center;
+      font-size: 15px;
+      letter-spacing: 4px;
+      color: #f0f8f3;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      border-top: 1px solid rgba(197, 180, 124, 0.35);
+      border-bottom: 1px solid rgba(197, 180, 124, 0.35);
+      background-color: rgba(17, 29, 23, 0.72);
+    }
+    .wa-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .wa-chara-card {
+      padding: 12px 14px;
+      background: linear-gradient(135deg, rgba(24, 41, 33, 0.95), rgba(14, 24, 19, 0.98));
+      border: 1px solid #568770;
+      border-left: 4px solid #c9a962;
+      border-radius: 4px;
+      animation: waInkReveal 0.45s ease-out both;
+    }
+    .wa-chara-card:nth-child(2) {
+      animation-delay: 0.08s;
+    }
+    .wa-chara-card:nth-child(3) {
+      animation-delay: 0.16s;
+    }
+    .wa-chara-kamon {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #d6be82;
+      margin-bottom: 4px;
+    }
+    .wa-chara-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #f4faf6;
+    }
+    .wa-chara-stats {
+      margin-top: 4px;
+      font-family: sans-serif;
+      font-size: 11px;
+      color: #a9cdb9;
+    }
+    .wa-gacha-foot {
+      margin-top: 12px;
+      text-align: center;
+      font-family: sans-serif;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: #8cb5a0;
+    }
+
+    .gacha-empty {
+      font-family: sans-serif;
+      font-size: 12px;
+      color: #6b917e;
+      white-space: pre-line;
+    }
+
+    /* ==================== 未定・課題画面 ==================== */
+    .undecided-plate {
+      margin-top: 20px;
+      padding: 52px 16px;
+      text-align: center;
+      background-color: #15221c;
+      border: 1px dashed #325444;
+      border-radius: 6px;
+      font-size: 22px;
+      letter-spacing: 8px;
+      color: #9cc0ad;
+    }
+
+    /* ==================== 茶文（奥の間＆茶文確認） ==================== */
+    .chabumi-box {
+      background-color: #15221c;
+      border: 1px solid #2e4d3e;
+      border-radius: 6px;
+      padding: 16px 14px;
+    }
+    .chabumi-textarea {
+      width: 100%;
+      min-height: 84px;
+      padding: 11px 12px;
+      background-color: #0d1612;
+      color: #eef7f1;
+      border: 1px solid #3c6250;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+    }
+    .chabumi-textarea:focus {
+      outline: none;
+      border-color: #7eb59b;
+    }
+    .chabumi-action-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chabumi-primary-btn {
+      flex: 1;
+      padding: 11px 14px;
+      background-color: #1e362b;
+      color: #f0f9f3;
+      border: 1px solid #5c9177;
+      border-radius: 4px;
+      font-family: sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chabumi-primary-btn:active {
+      background-color: #284739;
+    }
+    .chabumi-sub-btn {
+      padding: 11px 14px;
+      background-color: #15221c;
+      color: #b7d4c5;
+      border: 1px solid #355948;
+      border-radius: 4px;
+      font-family: sans-serif;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .chabumi-list {
+      margin-top: 14px;
+    }
+    .chabumi-card {
+      background-color: #111c17;
+      border: 1px solid #294538;
+      border-left: 3px solid #6b9e84;
+      border-radius: 4px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .chabumi-card.is-unread {
+      border-left-color: #e05a5a;
+      background-color: #17231d;
+    }
+    .chabumi-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: sans-serif;
+      font-size: 11px;
+      color: #93b8a6;
+      margin-bottom: 6px;
+    }
+    .chabumi-card-text {
+      font-size: 14px;
+      color: #eef7f1;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .chabumi-card-btns {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chabumi-mini-btn {
+      padding: 5px 10px;
+      background-color: #182921;
+      color: #cbe3d7;
+      border: 1px solid #395e4d;
+      border-radius: 3px;
+      font-family: sans-serif;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .chabumi-mini-btn.del {
+      color: #e6b585;
+      border-color: #5e4738;
+      background-color: #211a15;
+    }
+
+    /* ==================== 運営（管理者専用）画面 ==================== */
+    .admin-box {
+      background-color: #15221c;
+      border: 1px solid #2e4d3e;
+      border-radius: 6px;
+      padding: 16px 14px;
+    }
+    .admin-btn {
+      display: block;
+      width: 100%;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      background-color: #1b2e25;
+      color: #eef7f1;
+      border: 1px solid #416e58;
+      border-radius: 4px;
+      font-family: sans-serif;
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .admin-btn:active {
+      background-color: #253d32;
+    }
+    .admin-issue-btn {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      background-color: #2f6b4f;
+      color: #f3faf6;
+      border: 1px solid #78b396;
+      border-radius: 5px;
+      font-family: sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(47, 107, 79, 0.35);
+    }
+    .admin-issue-btn:active {
+      background-color: #3a8060;
+    }
+    .admin-pass-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .admin-input {
+      flex: 1;
+      padding: 10px 12px;
+      background-color: #0e1713;
+      color: #eef7f1;
+      border: 1px solid #3c6250;
+      border-radius: 4px;
+      font-family: sans-serif;
+      font-size: 14px;
+    }
+    .admin-save-btn {
+      padding: 10px 16px;
+      background-color: #254235;
+      color: #eef7f1;
+      border: 1px solid #5c9177;
+      border-radius: 4px;
+      font-family: sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .admin-status-msg {
+      font-family: sans-serif;
+      font-size: 12px;
+      color: #a8d5be;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+    .admin-tip {
+      font-family: sans-serif;
+      font-size: 11px;
+      color: #82ab97;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. ホーム画面 ==================== -->
+  <div id="screen-home" class="screen active">
+    <div class="title-plate">
+      <div class="title-main">賽戦</div>
+      <div class="title-sub">DICE &amp; DIVINITY</div>
+    </div>
+
+    <button type="button" class="home-menu-btn" onclick="openKadaiScreen()">
+      <span>課題</span>
+      <span class="menu-right">
+        <span id="home-kadai-dot" class="unread-dot" style="display:none;"></span>
+        <span class="menu-arrow">→</span>
+      </span>
+    </button>
+
+    <button type="button" class="home-menu-btn" onclick="openStagesScreen()">
+      <span>舞台</span>
+      <span class="menu-right">
+        <span id="home-stage-new" class="new-tag" style="display:none;">New</span>
+        <span class="menu-arrow">→</span>
+      </span>
+    </button>
+
+    <button type="button" class="home-menu-btn" onclick="goScreen('screen-gacha-select')">
+      <span>我茶</span>
+      <span class="menu-right">
+        <span class="menu-arrow">→</span>
+      </span>
+    </button>
+
+    <button type="button" class="home-menu-btn" onclick="openCharaListScreen()">
+      <span>キャラ</span>
+      <span class="menu-right">
+        <span class="menu-arrow">→</span>
+      </span>
+    </button>
+
+    <button type="button" class="home-menu-btn" onclick="openOtherScreen()">
+      <span>その他</span>
+      <span class="menu-right">
+        <span id="home-other-dot" class="unread-dot" style="display:none;"></span>
+        <span class="menu-arrow">→</span>
+      </span>
+    </button>
+
+    <div class="admin-trigger-wrap">
+      <button type="button" class="admin-trigger-btn" onclick="openPassGate()">奥の院</button>
+    </div>
+  </div>
+
+  <!-- ==================== 1.5 奥の院 禁忌の間（パスワード入力画面） ==================== -->
+  <div id="screen-passgate" class="screen">
+    <div class="nav-bar">
+      <button type="button" class="ghost-btn" onclick="goScreen('screen-home')">← ホーム</button>
+    </div>
+
+    <div class="passgate-card">
+      <div class="passgate-eyebrow">INNER SANCTUARY</div>
+      <div class="passgate-title">奥の院 禁忌の間</div>
+
+      <label class="passgate-label" for="gate-pass-input">パスワード</label>
+      <input
+        type="text"
+        id="gate-pass-input"
+        class="passgate-input"
+        placeholder="入力してください"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        onkeydown="if(event.key === 'Enter'){ event.preventDefault(); checkPassGate(); }"
+      >
+
+      <button type="button" class="passgate-submit" onclick="checkPassGate()">通る</button>
+
+      <div id="gate-error-msg" class="passgate-error"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. 舞台一覧画面 ==================== -->
+  <div id="screen-stages" class="screen">
+    <div class="nav-bar">
+      <button type="button" class="ghost-btn" onclick="goScreen('screen-home')">← ホーム</button>
+    </div>
+
+    <div class="section-heading">舞台一覧</div>
+
+    <div class="stage-card" onclick="openTeibanScreen()">
+      <div class="stage-card-title">定番舞台</div>
+      <span class="card-right-group">
+        <span id="stage-cat-teiban-new" class="new-tag" style="display:none;">New</span>
+        <span class="stage-badge">→</span>
+      </span>
+    </div>
+
+    <div class="stage-card" onclick="openUraScreen()">
+      <div class="stage-card-title">裏舞台</div>
+      <span class="card-right-group">
+        <span id="stage-cat-ura-new" class="new-tag" style="display:none;">New</span>
+        <span class="stage-badge">→</span>
+      </span>
+    </div>
+
+    <div class="stage-card" onclick="openTokushuScreen()">
+      <div class="stage-card-title">特殊舞台</div>
+      <span class="card-right-group">
+        <span id="stage-cat-tokushu-new" class="new-tag" style="display:none;">New</span>
+        <span class="stage-badge">→</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- ==================== 2.1 定番舞台画面 ==================== -->
+  <div id="screen-teiban" class="screen">
+    <div class="nav-bar">
+      <button type="button" class="ghost-btn" onclick="openStagesScreen()">← 舞台一覧</button>
+      <button type="button" class="ghost-btn" onclick="goScreen('screen-home')">ホーム</button>
+    </div>
+
+    <div class="section-heading">定番舞台</div>
+
+    <div class="stage-card" onclick="startStageBattle('定番舞台 — 壱番', { cost: 1, teaNote: '一煎・薄め' }, 'screen-teiban', 'teiban_1')">
+      <div class="stage-card-title">壱番</div>
+      <span class="card-right-group">
+        <span id="stage-new-teiban_1" class="new-tag" style="display:none;">New</span>
+        <span class="stage-cost-tag">一煎　コスト 1</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- ==================== 2.2 裏舞台画面 ==================== -->
+  <div id="screen-ura" class="screen">
+    <div class="nav-bar">
+      <button type="button" class="ghost-btn" onclick="openStagesScreen()">← 舞台一覧</button>
+      <button type="button" class="ghost-btn" onclick="goScreen('screen-home')">ホーム</button>
+    </div>
+
+    <div class="section-heading">裏舞台</div>
+
+    <div class="stage-card locked-undecided" aria-disabled="true">
+      <div class="stage-card-title">超越の闘技場</div>
+      <span class="stage-badge">未定</span>
+    </div>
+
+    <div class="stage-card" onclick="renderTenreiScreen(); goScreen('screen-tenrei');">
+      <div class="stage-card-title">天霊の聖域</div>
+      <span class="card-right-group">
+        <span id="stage-cat-tenrei-new" class="new-tag" style="display:none;">New</span>
+        <span class="stage-badge">→</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- ==================== 2.2.1 天霊の聖域画面 ==================== -->
+  <div id="screen-tenrei" class="screen">
+    <div class="nav-bar">
+      <button type="button" class="ghost-btn" onclick="openUraScreen()">← 裏舞台</button>
+      <button type="button" class="ghost-btn" onclick="goScreen('screen-home')">ホーム</button>
+    </div>
+
+    <div class="section-heading">天霊の聖域</div>
+
+    <div id="tenrei-four-list"></div>
+
+    <div id="tenrei-eclipse-area" class="eclipse-section" style="display:none;">
+      <div class="stage-card eclipse-card" onclick="onSelectEclipseStage('eclipse_sun')">
+        <div class="stage-card-title">太陽の消滅</div>
+        <span class="card-right-group">
+          <span id="stage-new-eclipse_sun" class="new-tag" style="display:none;">New</span>
+          <span class="stage-badge">未定</span>
+        </span>
+      </div>
+      <div class="stage-card eclipse-card" onclick="onSelectEclipseStage('eclipse_moon')">
+        <div class="stage-card-title">月の消滅</div>
+        <span class="card-right-group">
+          <span id="stage-new-eclipse_moon" class="new-tag" style="display:none;">New</span>
+          <span class="stage-badge">未定</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2.3 特殊舞台画面 ==================== -->
+  <div id="screen-tokushu" class="screen">
+    <div class="nav-bar">
+      <button type="button" class="ghost-btn" onclick="openStagesScreen()">← 舞台一覧</button>
+      <button type="button" class="ghost-btn" onclick="goScreen('screen-home')">ホーム</button>
+    </div>
+
+    <div class="section-heading">特殊舞台</div>
+
+    <div class="stage-card" onclick="onSelectTokushuStage('tokushu_shirendo')">
+      <div class="stage-card-title">試練堂</div>
+      <span class="card-right-group">
+        <span id="stage-new-tokushu_shirendo" class="new-tag" style="display:none;">New</span>
+        <span class="stage-badge">未定</span>
+      </span>
+    </div>
+
+    <div class="stage-card" onclick="onSelectTokushuStage('tokushu_korin')">
+      <div class="stage-card-title">降臨</div>
+      <span class="card-right-group">
+        <span id="stage-new-tokushu_korin" class="new-tag" style="display:none;">New</span>
+        <span class="stage-badge">未定</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- ==================== 2.9 未定画面（舞台・特殊・我茶・育成・新縁亭用） ==================== -->
+  <div id="screen-undecided" class="screen">
+    <div class="nav-bar">
+      <button type="button" class="ghost-btn" id="undecided-back-btn" onclick="openStagesScreen()">← 戻る</button>
+      <button type="button" class="ghost-btn" onclick="goScreen('screen-home')">ホーム</button>
+    </div>
+
+    <div class="undecided-plate">
+      <div>未定</div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. バトル画面 ==================== -->
+  <div id="screen-battle" class="screen">
+    <div class="nav-bar">
+      <button type="button" class="ghost-btn" id="battle-back-btn" onclick="openTeibanScreen()">← 戻る</button>
+      <button type="button" class="ghost-btn" onclick="goScreen('screen-home')">ホーム</button>
+    </div>
+
+    <div class="battle-heading" id="battle-stage-title">賽戦</div>
+
+    <div class="panel">
+      <div style="font-size:13px;">
+        <strong id="enemy-name">敵の名前</strong>
+        <span style="color:#96b8a7; font-size:12px;">／ 次の行動: <span id="enemy-next">-</span></span>
+      </div>
+      <div class="bar-track"><div id="enemy-hp-bar" class="enemy-fill"></div></div>
+      <div style="text-align:right; font-size:12px; color:#b7d1c4; font-family:sans-serif;">
+        HP: <span id="enemy-hp">0</span> / <span id="enemy-max-hp">0</span>
+      </div>
+      <div id="enemy-status" class="enemy-status-row"></div>
+    </div>
+
+    <div class="panel" style="text-align:center;">
+      <div style="font-size:14px; color:#9ec2b0; font-family:sans-serif; letter-spacing:1px;">
+        使用賽子: <span id="dice-type" style="font-size:15px; font-weight:600; color:#d7e8df;">6面</span>
+      </div>
+      <div style="font-size:28px; margin:6px 0; letter-spacing:2px;">🎲 <span id="dice-result">-</span></div>
+      <div id="guide-text" style="font-size:12px; color:#b7d1c4; font-family:sans-serif;">行動を選んでください</div>
+    </div>
+
+    <div class="panel">
+      <div class="bar-track"><div id="party-hp-bar" class="party-fill"></div></div>
+      <div style="text-align:right; font-size:12px; color:#b7d1c4; font-family:sans-serif;">
+        HP: <span id="party-hp">0</span> / <span id="party-max-hp">0</span>
+      </div>
+      <div style="font-size:12px; color:#9dc0ae; font-family:sans-serif; display:flex; justify-content:space-between; margin-top:4px;">
+        <span>総攻撃力: <span id="total-atk">0</span></span>
+        <span>総回復力: <span id="total-heal">0</span></span>
+      </div>
+    </div>
+
+    <div class="party-row" id="party-cards"></div>
+
+    <div class="cmd-row">
+      <button type="button" class="cmd-btn" onclick="onAction('attack')">攻撃する</button>
+      <button type="button" class="cmd-btn" onclick="onAction('heal')">回復する</button>
+    </div>
+
+    <div class="battle-log" id="battle-log"></div>
+  </div>
+
+  <!-- ==================== 4.0 我茶選択画面 ==================== -->
+  <div id="screen-gacha-select" class="screen">
+    <div class="nav-bar">
+      <button type="button" class="ghost-btn" onclick="goScreen('screen-home')">← ホーム</button>
+    </div>
+
+    <div class="section-heading">我茶</div>
+
+    <div class="stage-card" onclick="openUndecided()">
+      <div class="stage-card-title">通常我茶</div>
+      <span class="stage-badge">未定</span>
+    </div>
+
+    <div class="stage-card" onclick="goScreen('screen-gacha')">
+      <div class="stage-card-title">特我茶</div>
+      <span class="stage-badge">→</span>
+    </div>
+
+    <div class="stage-card" onclick="openUndecided()">
+      <div class="stage-card-title">超特我茶</div>
+      <span class="stage-badge">未定</span>
+    </div>
+
+    <div class="stage-card" onclick="openUndecided()">
+      <div class="stage-card-title">厳選我茶</div>
+      <span class="stage-badge">未定</span>
+    </div>
+  </div>
+
+  <!-- ==================== 4. 我茶（特我茶）画面 ==================== -->
+  <div id="screen-gacha" class="screen">
+    <div class="nav-bar">
+      <button type="button" class="ghost-btn" onclick="goScreen('screen-gacha-select')">← 我茶選択</button>
+      <button type="button" class="ghost-btn" onclick="goScreen('screen-home')">ホーム</button>
+    </div>
+
+    <div class="gacha-frame">
+      <div class="gacha-heading">特我茶</div>
+
+      <div class="gacha-meta">
+        <span>所持 α ： <strong id="gacha-alpha">100</strong></span>
+        <span>所持数 ： <strong id="gacha-owned-count">0</strong></span>
+      </div>
+
+      <div class="gacha-ticket-bar">
+        <span>選択中の券：<strong id="selected-ticket-label">なし</strong></span>
+        <button type="button" class="ghost-btn" style="padding:4px 9px; font-size:11px;" onclick="clearTicketSelection()">選択解除</button>
+      </div>
+
+      <div class="gacha-actions">
+        <button type="button" class="gacha-btn" onclick="pullPremiumGacha(1)">一服（α 10）</button>
+        <button type="button" class="gacha-btn" onclick="pullPremiumGacha(3)">三服（α 30）</button>
+      </div>
+
+      <!-- 和の演出枠（見せたら直ぐ消え、キャラリストにのみ残る） -->
+      <div id="gacha-result"></div>
+
+      <!-- 所持している券一覧 -->
+      <div class="gacha-history-wrap" style="margin-top:16px;">
+        <div class="gacha-history-label" style="margin-bottom:8px;">所持している券</div>
+        <div id="saisen-ticket-list" class="saisen-ticket-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4.5 キャラリスト画面 ==================== -->
+  <div id="screen-chara-list" class="screen">
+    <div class="nav-bar">
+      <button type="button" class="ghost-btn" onclick="goScreen('screen-home')">← ホーム</button>
+    </div>
+
+    <div class="chara-list-frame">
+      <div class="section-heading" style="margin-top:0;">キャラリスト</div>
+      <div id="chara-list-items"></div>
+      <div id="chara-detail-box" class="chara-detail-panel"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. 課題画面 ==================== -->
+  <div id="screen-kadai" class="screen">
+    <div class="nav-bar">
+      <button type="button" class="ghost-btn" onclick="goScreen('screen-home')">← ホーム</button>
+    </div>
+
+    <div class="undecided-plate">未定</div>
+  </div>
+
+  <!-- ==================== 6. その他画面 ==================== -->
+  <div id="screen-other" class="screen">
+    <div class="nav-bar">
+      <button type="button" class="ghost-btn" onclick="goScreen('screen-home')">← ホーム</button>
+    </div>
+
+    <!-- 一番上：新縁亭 -->
+    <div class="stage-card" onclick="openShinenteiScreen()">
+      <div class="stage-card-title">新縁亭</div>
+      <span class="stage-badge">→</span>
+    </div>
+
+    <div class="stage-card" onclick="openChabumiViewScreen()">
+      <div class="stage-card-title">茶文確認</div>
+      <span class="card-right-group">
+        <span id="other-chabumi-dot" class="unread-dot" style="display:none;"></span>
+        <span class="stage-badge">→</span>
+      </span>
+    </div>
+
+    <!-- 一番下：設定 → 情報初期化（長押し） -->
+    <div class="stage-card" onclick="toggleOtherSettings()">
+      <div class="stage-card-title">設定</div>
+      <span class="stage-badge" id="other-settings-arrow">▼</span>
+    </div>
+
+    <div id="other-settings-panel" class="settings-panel" style="display:none;">
+      <button type="button" id="reset-all-hold-btn" class="reset-hold-btn">
+        <div id="reset-hold-fill" class="reset-hold-fill"></div>
+        <span id="reset-hold-label">情報初期化（長押し）</span>
+      </button>
+      <div id="reset-all-msg" class="reset-status-msg"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 6.0 新縁亭画面 ==================== -->
+  <div id="screen-shinentei" class="screen">
+    <div class="nav-bar">
+      <button type="button" class="ghost-btn" onclick="openOtherScreen()">← その他</button>
+      <button type="button" class="ghost-btn" onclick="goScreen('screen-home')">ホーム</button>
+    </div>
+
+    <div class="shinentei-frame">
+      <div class="section-heading" style="margin-top:0;">新縁亭</div>
+
+      <div class="shinentei-cp-box">
+        <span>所持 CP</span>
+        <strong id="shinentei-cp">0</strong>
+      </div>
+
+      <div class="shinentei-note">
+        キャラを献上して貯めた CP で、強いキャラと交換できる場所です。交換対象は未定となっています。
+      </div>
+
+      <button type="button" class="shinentei-undecided-btn" onclick="openShinenteiUndecided()">
+        未定
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 6.1 その他 — 茶文確認画面 ==================== -->
+  <div id="screen-chabumi-view" class="screen">
+    <div class="nav-bar">
+      <button type="button" class="ghost-btn" onclick="openOtherScreen()">← その他</button>
+      <button type="button" class="ghost-btn" onclick="goScreen('screen-home')">ホーム</button>
+    </div>
+
+    <div class="chabumi-box">
+      <div class="section-heading" style="margin-top:0;">茶文確認（最新5件）</div>
+      <div id="chabumi-view-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. 運営（管理者専用・奥の間）画面 ==================== -->
+  <div id="screen-admin" class="screen">
+    <div class="nav-bar">
+      <button type="button" class="ghost-btn" onclick="goScreen('screen-home')">← ホーム</button>
+    </div>
+
+    <div class="admin-box">
+      <div class="section-heading" style="margin-top:0;">運営（管理者専用）</div>
+
+      <div class="gacha-history-label" style="margin-bottom:6px;">
+        α を追加（001〜999）
+      </div>
+      <div class="admin-pass-row" style="margin-top:0; margin-bottom:10px;">
+        <input
+          type="number"
+          id="admin-alpha-input"
+          class="admin-input"
+          min="1"
+          max="999"
+          placeholder="001〜999"
+          value="001"
+          onkeydown="if(event.key === 'Enter'){ event.preventDefault(); adminAddAlphaCustom(); }"
+        >
+        <button type="button" class="admin-save-btn" onclick="adminAddAlphaCustom()">追加</button>
+      </div>
+
+      <button type="button" class="admin-btn" onclick="adminSetAlphaZero()">
+        α を 0 にする
+      </button>
+
+      <div class="gacha-history-label" style="margin-top:12px; margin-bottom:6px;">
+        CP を追加（001〜999）
+      </div>
+      <div class="admin-pass-row" style="margin-top:0; margin-bottom:10px;">
+        <input
+          type="number"
+          id="admin-cp-input"
+          class="admin-input"
+          min="1"
+          max="999"
+          placeholder="001〜999"
+          value="001"
+          onkeydown="if(event.key === 'Enter'){ event.preventDefault(); adminAddCpCustom(); }"
+        >
+        <button type="button" class="admin-save-btn" onclick="adminAddCpCustom()">追加</button>
+      </div>
+
+      <button type="button" class="admin-btn" onclick="adminSetCpZero()">
+        CP を 0 にする
+      </button>
+
+      <button type="button" class="admin-btn" onclick="resetCharaListFromAdmin()">
+        キャラリストを初期化する
+      </button>
+
+      <button type="button" class="admin-btn" onclick="unlockSunAndMoonFromAdmin()">
+        太陽の消滅と月の消滅を出現させる（天霊の聖域へ移動）
+      </button>
+
+      <div id="admin-action-msg" class="admin-status-msg"></div>
+
+      <!-- 奥の院：券の発行 -->
+      <div class="gacha-history-wrap" style="margin-top:16px;">
+        <div class="gacha-history-label" style="margin-bottom:8px;">
+          券の発行
+        </div>
+
+        <div style="margin-bottom:8px;">
+          <label class="passgate-label" for="admin-ticket-type" style="margin-bottom:4px;">用途</label>
+          <select id="admin-ticket-type" class="admin-input" style="width:100%;">
+            <option value="free_gacha">無償我茶券</option>
+            <option value="discount_gacha">割引我茶券</option>
+            <option value="tensha">天赦日券</option>
+            <option value="yoken">余券</option>
+          </select>
+        </div>
+
+        <div id="admin-discount-row" style="display:none; margin-bottom:8px;">
+          <label class="passgate-label" for="admin-ticket-discount" style="margin-bottom:4px;">割引率（1〜99）%</label>
+          <input
+            type="number"
+            id="admin-ticket-discount"
+            class="admin-input"
+            min="1"
+            max="99"
+            value="50"
+            placeholder="1〜99"
+            style="width:100%;"
+          >
+        </div>
+
+        <div style="margin-bottom:8px;">
+          <label class="passgate-label" for="admin-ticket-title" style="margin-bottom:4px;">名前</label>
+          <input
+            type="text"
+            id="admin-ticket-title"
+            class="admin-input"
+            placeholder="名前を入力"
+            style="width:100%;"
+          >
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label class="passgate-label" for="admin-ticket-count" style="margin-bottom:4px;">枚数（01〜99）</label>
+          <input
+            type="number"
+            id="admin-ticket-count"
+            class="admin-input"
+            min="1"
+            max="99"
+            value="01"
+            placeholder="01〜99"
+            style="width:100%;"
+          >
+        </div>
+
+        <button type="button" class="admin-issue-btn" id="admin-issue-ticket-btn">
+          発行
+        </button>
+
+        <button type="button" class="admin-btn" id="admin-ticket-expire-btn">
+          券を全て失効に
+        </button>
+
+        <div id="admin-ticket-msg" class="admin-status-msg"></div>
+      </div>
+
+      <!-- 茶文（奥の間で完結：送る・最新5件自動削除・変更・削除・日付付き） -->
+      <div class="gacha-history-wrap" style="margin-top:16px;">
+        <div class="gacha-history-label" id="chabumi-admin-heading">
+          茶文（最新5件まで・日付自動付与）
+        </div>
+
+        <textarea
+          id="chabumi-input"
+          class="chabumi-textarea"
+          placeholder="茶文を書いてください"
+        ></textarea>
+
+        <div class="chabumi-action-row">
+          <button type="button" id="chabumi-submit-btn" class="chabumi-primary-btn" onclick="submitChabumi()">
+            茶文を送る
+          </button>
+          <button type="button" id="chabumi-cancel-btn" class="chabumi-sub-btn" style="display:none;" onclick="cancelEditChabumi()">
+            変更をやめる
+          </button>
+        </div>
+
+        <div id="chabumi-admin-msg" class="admin-status-msg"></div>
+        <div id="chabumi-admin-list" class="chabumi-list"></div>
+      </div>
+
+      <div class="gacha-history-wrap" style="margin-top:16px;">
+        <div class="gacha-history-label">
+          管理者パスワード設定（現在：<strong id="current-admin-pass-view" style="color:#d4ede0;">0000</strong>）
+        </div>
+        <div class="admin-pass-row">
+          <input
+            type="text"
+            id="admin-pass-input"
+            class="admin-input"
+            placeholder="新しいパスワードを入力"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            onkeydown="if(event.key === 'Enter'){ event.preventDefault(); saveNewAdminPass(); }"
+          >
+          <button type="button" class="admin-save-btn" onclick="saveNewAdminPass()">確定</button>
+        </div>
+        <div style="margin-top:8px; text-align:right;">
+          <button type="button" class="ghost-btn" style="padding:5px 10px; font-size:11px;" onclick="resetAdminPassDefault()">
+            初期値（0000）に戻す
+          </button>
+        </div>
+        <div id="admin-status-msg" class="admin-status-msg"></div>
+      </div>
+
+      <div class="admin-tip">※ ここで設定したパスワードが、「奥の院 禁忌の間」の鍵になります。</div>
+    </div>
+  </div>
+
+  <!-- 読み込み順を維持：data → ticket → gacha → game -->
+  <script src="saisen-data.js"></script>
+  <script src="saisen-ticket.js"></script>
+  <script src="saisen-gacha.js"></script>
+  <script src="saisen-game.js"></script>
+
+  <script>
+    // ==================== ガチャ和の演出・キャラリスト・献上(CP)・新縁亭 ====================
+    const OWNED_CHARA_STORAGE_KEY = "saisen_owned_characters_v1";
+    const CP_STORAGE_KEY = "saisen_cp_v1";
+    const KENJO_CP_PER_CHARA = 10;
+
+    let selectedCharaId = null;
+    let charaFeedbackText = "";
+    let charaFeedbackFading = false;
+    let charaFeedbackFadeTimer = null;
+    let charaFeedbackClearTimer = null;
+    let waGachaFadeTimer = null;
+    let waGachaClearTimer = null;
+
+    function clearCharaFeedbackTimers() {
+      if (charaFeedbackFadeTimer) {
+        clearTimeout(charaFeedbackFadeTimer);
+        charaFeedbackFadeTimer = null;
+      }
+      if (charaFeedbackClearTimer) {
+        clearTimeout(charaFeedbackClearTimer);
+        charaFeedbackClearTimer = null;
+      }
+    }
+
+    function clearCharaFeedbackNow() {
+      clearCharaFeedbackTimers();
+      charaFeedbackText = "";
+      charaFeedbackFading = false;
+      const msgEl = document.getElementById("chara-feedback-msg");
+      if (msgEl) {
+        msgEl.classList.remove("is-fading");
+        msgEl.textContent = "";
+      }
+    }
+
+    function showTemporaryCharaFeedback(text) {
+      clearCharaFeedbackTimers();
+      charaFeedbackText = text || "";
+      charaFeedbackFading = false;
+
+      charaFeedbackFadeTimer = setTimeout(() => {
+        charaFeedbackFading = true;
+        const msgEl = document.getElementById("chara-feedback-msg");
+        if (msgEl) {
+          msgEl.classList.add("is-fading");
+        }
+        charaFeedbackClearTimer = setTimeout(() => {
+          charaFeedbackText = "";
+          charaFeedbackFading = false;
+          const currentEl = document.getElementById("chara-feedback-msg");
+          if (currentEl) {
+            currentEl.classList.remove("is-fading");
+            currentEl.textContent = "";
+          }
+        }, 460);
+      }, 2200);
+    }
+
+    function getCpValue() {
+      try {
+        const raw = localStorage.getItem(CP_STORAGE_KEY);
+        const num = Number(raw);
+        return !Number.isNaN(num) && num >= 0 ? Math.floor(num) : 0;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function setCpValue(nextCp) {
+      const clamped = Math.max(0, Math.floor(Number(nextCp) || 0));
+      try {
+        localStorage.setItem(CP_STORAGE_KEY, String(clamped));
+      } catch (e) {}
+      refreshCpDisplays();
+      return clamped;
+    }
+
+    function addCpValue(amount) {
+      return setCpValue(getCpValue() + (Number(amount) || 0));
+    }
+
+    function refreshCpDisplays() {
+      const cp = getCpValue();
+      const shinenteiCpEl = document.getElementById("shinentei-cp");
+      if (shinenteiCpEl) shinenteiCpEl.textContent = cp.toLocaleString();
+    }
+
+    function adminAddCpCustom() {
+      const inputEl = document.getElementById("admin-cp-input");
+      if (!inputEl) return;
+      inputEl.blur();
+
+      const rawStr = String(inputEl.value || "").trim();
+      const num = Number(rawStr);
+      if (!rawStr || Number.isNaN(num) || num < 1 || num > 999) {
+        setAdminActionMsg("001〜999 の数値を入力してください。");
+        return;
+      }
+
+      const addAmount = Math.floor(num);
+      addCpValue(addAmount);
+
+      const padded = String(addAmount).padStart(3, "0");
+      setAdminActionMsg(`CP を +${addAmount}（${padded}）追加しました。`);
+    }
+
+    function adminSetCpZero() {
+      setCpValue(0);
+      setAdminActionMsg("CP を 0 にしました。");
+    }
+
+    function loadPersistedOwnedIds() {
+      try {
+        const raw = localStorage.getItem(OWNED_CHARA_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function savePersistedOwnedIds(list) {
+      try {
+        localStorage.setItem(OWNED_CHARA_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function normalizeCharaKey(raw) {
+      if (!raw) return null;
+      if (typeof raw === "string") {
+        return { id: raw, name: raw };
+      }
+      if (typeof raw === "object") {
+        const inner = raw.chara || raw.character || raw.item || raw;
+        const id = inner.id || inner.charaId || inner.characterId || inner.key || null;
+        const name = inner.name || inner.charaName || inner.characterName || inner.title || null;
+        if (!id && !name) return null;
+        return {
+          id: id || name,
+          name: name || id,
+          raw: inner
+        };
+      }
+      return null;
+    }
+
+    function resolveCharaFromData(entry) {
+      const charList = typeof CHARA_LIST !== "undefined" && Array.isArray(CHARA_LIST) ? CHARA_LIST : [];
+      const norm = normalizeCharaKey(entry);
+      if (!norm) return null;
+
+      const matchedById = charList.find((c) => c.id === norm.id);
+      const matchedByName = !matchedById
+        ? charList.find((c) => c.name === norm.name || c.name === norm.id)
+        : null;
+      if (matchedById || matchedByName) {
+        return matchedById || matchedByName;
+      }
+
+      const src = norm.raw || {};
+      return {
+        id: norm.id,
+        name: src.name || norm.name || norm.id,
+        atk: src.atk || 0,
+        heal: src.heal || 0,
+        skillName: src.skillName || "-",
+        skillDesc: src.skillDesc || src.description || src.skillText || ""
+      };
+    }
+
+    function recordPulledCharacters(pulledList) {
+      if (!Array.isArray(pulledList) || pulledList.length === 0) return;
+
+      const persisted = loadPersistedOwnedIds();
+      pulledList.forEach((item) => {
+        const resolved = resolveCharaFromData(item);
+        const key = resolved ? resolved.id : (typeof item === "string" ? item : (item && item.name));
+        if (key) {
+          persisted.push(key);
+        }
+      });
+      savePersistedOwnedIds(persisted);
+
+      renderCharaListScreen();
+    }
+
+    function getOwnedCharaList() {
+      const charList = typeof CHARA_LIST !== "undefined" && Array.isArray(CHARA_LIST) ? CHARA_LIST : [];
+      const fromStorage = loadPersistedOwnedIds();
+
+      const orderedKeys = [];
+      const countMap = {};
+      const extraCharaMap = {};
+
+      fromStorage.forEach((entry) => {
+        const norm = normalizeCharaKey(entry);
+        if (!norm) return;
+
+        const matchedById = charList.find((c) => c.id === norm.id);
+        const matchedByName = !matchedById
+          ? charList.find((c) => c.name === norm.name || c.name === norm.id)
+          : null;
+        const baseChara = matchedById || matchedByName;
+
+        const key = baseChara ? baseChara.id : norm.id;
+        if (!countMap[key]) {
+          countMap[key] = 0;
+          orderedKeys.push(key);
+        }
+        countMap[key] += 1;
+
+        if (!baseChara && !extraCharaMap[key]) {
+          const src = norm.raw || {};
+          extraCharaMap[key] = {
+            id: key,
+            name: src.name || norm.name || key,
+            atk: src.atk || 0,
+            heal: src.heal || 0,
+            skillName: src.skillName || "-",
+            skillDesc: src.skillDesc || src.description || src.skillText || ""
+          };
+        }
+      });
+
+      const results = [];
+      orderedKeys.forEach((key) => {
+        const baseChara = charList.find((c) => c.id === key);
+        const chara = baseChara || extraCharaMap[key];
+        if (chara) {
+          results.push({
+            chara,
+            count: countMap[key]
+          });
+        }
+      });
+
+      return results;
+    }
+
+    function matchesCharaId(entry, targetId) {
+      const resolved = resolveCharaFromData(entry);
+      if (resolved && resolved.id === targetId) return true;
+      const norm = normalizeCharaKey(entry);
+      return !!(norm && (norm.id === targetId || norm.name === targetId));
+    }
+
+    function kenjoChara(charaId) {
+      const ownedList = getOwnedCharaList();
+      const targetEntry = ownedList.find((item) => item.chara.id === charaId);
+      if (!targetEntry || targetEntry.count <= 0) return;
+
+      const persisted = loadPersistedOwnedIds();
+      const pIdx = persisted.findIndex((entry) => matchesCharaId(entry, charaId));
+      if (pIdx !== -1) {
+        persisted.splice(pIdx, 1);
+        savePersistedOwnedIds(persisted);
+      }
+
+      addCpValue(KENJO_CP_PER_CHARA);
+      showTemporaryCharaFeedback(`${targetEntry.chara.name} を献上し、CP +${KENJO_CP_PER_CHARA} 獲得しました！`);
+
+      const remainingAfter = getOwnedCharaList();
+      if (!remainingAfter.some((item) => item.chara.id === charaId)) {
+        selectedCharaId = remainingAfter.length > 0 ? remainingAfter[0].chara.id : null;
+      }
+
+      renderCharaListScreen();
+    }
+
+    function resetCharaListFromAdmin() {
+      savePersistedOwnedIds([]);
+
+      const candidates = [
+        typeof gachaOwnedCharacters !== "undefined" ? gachaOwnedCharacters : null,
+        typeof ownedCharacters !== "undefined" ? ownedCharacters : null,
+        typeof ownedChars !== "undefined" ? ownedChars : null,
+        typeof gachaOwnedList !== "undefined" ? gachaOwnedList : null,
+        typeof ownedList !== "undefined" ? ownedList : null,
+        typeof gachaHistory !== "undefined" ? gachaHistory : null
+      ];
+      candidates.forEach((arr) => {
+        if (Array.isArray(arr)) {
+          arr.length = 0;
+        }
+      });
+
+      selectedCharaId = null;
+      clearCharaFeedbackNow();
+
+      const ownedCountEl = document.getElementById("gacha-owned-count");
+      if (ownedCountEl) {
+        ownedCountEl.textContent = "0";
+      }
+
+      renderCharaListScreen();
+      setAdminActionMsg("キャラリストを初期化しました。");
+    }
+
+    function clearWaGachaStageNow() {
+      if (waGachaFadeTimer) {
+        clearTimeout(waGachaFadeTimer);
+        waGachaFadeTimer = null;
+      }
+      if (waGachaClearTimer) {
+        clearTimeout(waGachaClearTimer);
+        waGachaClearTimer = null;
+      }
+      const resultEl = document.getElementById("gacha-result");
+      if (resultEl) {
+        resultEl.innerHTML = "";
+      }
+    }
+
+    function renderWaGachaStage(pulledCharas, countLabel) {
+      const resultEl = document.getElementById("gacha-result");
+      if (!resultEl) return;
+
+      clearWaGachaStageNow();
+
+      const cardsHtml = pulledCharas.map((rawChara, idx) => {
+        const c = resolveCharaFromData(rawChara) || {
+          id: `chara_${idx}`,
+          name: typeof rawChara === "string" ? rawChara : "神霊",
+          atk: 0,
+          heal: 0,
+          skillName: "-"
+        };
+        return `
+          <div class="wa-chara-card">
+            <div class="wa-chara-kamon">
+              <span>◆ 縁結び 第${idx + 1}献 ◆</span>
+              <span>迎入</span>
+            </div>
+            <div class="wa-chara-name">${escapeHtml(c.name)}</div>
+            <div class="wa-chara-stats">攻:${Number(c.atk || 0).toLocaleString()} / 回:${Number(c.heal || 0).toLocaleString()} ／ 技:${escapeHtml(c.skillName || "-")}</div>
+          </div>
+        `;
+      }).join("");
+
+      resultEl.innerHTML = `
+        <div id="wa-gacha-box" class="wa-gacha-stage">
+          <div class="wa-gacha-seal-top">✦ 奉納・神託 ✦</div>
+          <div class="wa-gacha-banner">${escapeHtml(countLabel)} — 結ばれし魂</div>
+          <div class="wa-card-list">${cardsHtml}</div>
+          <div class="wa-gacha-foot">迎え入れた魂は「キャラリスト」に納められました</div>
+        </div>
+      `;
+
+      waGachaFadeTimer = setTimeout(() => {
+        const box = document.getElementById("wa-gacha-box");
+        if (box) {
+          box.classList.add("is-fading");
+        }
+        waGachaClearTimer = setTimeout(() => {
+          const currentEl = document.getElementById("gacha-result");
+          if (currentEl) {
+            currentEl.innerHTML = "";
+          }
+        }, 460);
+      }, 2200);
+    }
+
+    // 袋方式（saisen-gacha.js）の抽選結果をそのまま使い、横取り・二重記録を防ぐ
+    function installWaGachaHook() {
+      const resultEl = document.getElementById("gacha-result");
+      if (resultEl) {
+        const cleanExtraNodes = () => {
+          const historyWrap = document.querySelector("#screen-gacha .gacha-history-wrap:not(:has(#saisen-ticket-list))");
+          if (historyWrap) {
+            historyWrap.remove();
+          }
+          const historyDiv = document.getElementById("gacha-history");
+          if (historyDiv) {
+            historyDiv.remove();
+          }
+        };
+        cleanExtraNodes();
+      }
+
+      if (typeof window.pullPremiumGacha === "function" && !window.__waGachaWrapped) {
+        const origPull = window.pullPremiumGacha;
+        window.__waGachaWrapped = true;
+        window.pullPremiumGacha = function (count) {
+          const res = origPull.apply(this, arguments);
+          const newlyAdded = Array.isArray(res) ? res.filter(Boolean) : [];
+
+          if (newlyAdded.length > 0) {
+            recordPulledCharacters(newlyAdded);
+            renderWaGachaStage(newlyAdded, Number(count) === 3 ? "三服" : "一服");
+          }
+
+          const ownedCountEl = document.getElementById("gacha-owned-count");
+          if (ownedCountEl) {
+            const totalOwned = getOwnedCharaList().reduce((sum, item) => sum + item.count, 0);
+            ownedCountEl.textContent = String(totalOwned);
+          }
+
+          return res;
+        };
+      }
+    }
+
+    function openCharaListScreen() {
+      renderCharaListScreen();
+      goScreen("screen-chara-list");
+    }
+
+    function selectCharaInList(charaId) {
+      selectedCharaId = charaId;
+      clearCharaFeedbackNow();
+      renderCharaListScreen();
+    }
+
+    function openCharaTrainingUndecided() {
+      const backBtn = document.getElementById("undecided-back-btn");
+      if (backBtn) {
+        backBtn.textContent = "← キャラリスト";
+        backBtn.onclick = () => openCharaListScreen();
+      }
+      goScreen("screen-undecided");
+    }
+
+    function openShinenteiScreen() {
+      refreshCpDisplays();
+      goScreen("screen-shinentei");
+    }
+
+    function openShinenteiUndecided() {
+      const backBtn = document.getElementById("undecided-back-btn");
+      if (backBtn) {
+        backBtn.textContent = "← 新縁亭";
+        backBtn.onclick = () => openShinenteiScreen();
+      }
+      goScreen("screen-undecided");
+    }
+
+    function renderCharaListScreen() {
+      const listEl = document.getElementById("chara-list-items");
+      const detailEl = document.getElementById("chara-detail-box");
+      if (!listEl || !detailEl) return;
+
+      const ownedList = getOwnedCharaList();
+      const fadeClass = charaFeedbackFading ? " is-fading" : "";
+      const msgHtml = `<div id="chara-feedback-msg" class="chara-feedback-msg${fadeClass}">${escapeHtml(charaFeedbackText)}</div>`;
+
+      if (ownedList.length === 0) {
+        selectedCharaId = null;
+        listEl.innerHTML = `<div class="gacha-empty">まだ入手したキャラはいません。\n我茶から迎えてみてください。</div>`;
+        detailEl.innerHTML = `
+          <div class="chara-detail-title">性能確認</div>
+          <div class="gacha-empty">キャラを選ぶと性能を確認できます。</div>
+          <div class="chara-action-pair">
+            <button type="button" class="chara-train-btn" onclick="openCharaTrainingUndecided()">育成（未定）</button>
+          </div>
+          ${msgHtml}
+        `;
+        return;
+      }
+
+      if (!selectedCharaId || !ownedList.some((item) => item.chara.id === selectedCharaId)) {
+        selectedCharaId = ownedList[0].chara.id;
+      }
+
+      listEl.innerHTML = ownedList.map(({ chara, count }) => {
+        const isSelected = chara.id === selectedCharaId;
+        return `
+          <div class="chara-entry-card${isSelected ? " is-selected" : ""}" onclick="selectCharaInList('${escapeHtml(chara.id)}')">
+            <div class="chara-entry-head">
+              <span class="chara-entry-name">${escapeHtml(chara.name || chara.id)}</span>
+              <span class="stage-badge">所持×${count}</span>
+            </div>
+            <div class="chara-entry-sub">攻:${Number(chara.atk || 0).toLocaleString()} / 回:${Number(chara.heal || 0).toLocaleString()}</div>
+          </div>
+        `;
+      }).join("");
+
+      const activeEntry = ownedList.find((item) => item.chara.id === selectedCharaId) || ownedList[0];
+      const c = activeEntry.chara;
+      const skillDesc = c.skillDesc || c.description || c.skillText || "技の詳細は未設定です。";
+
+      detailEl.innerHTML = `
+        <div class="chara-detail-title">${escapeHtml(c.name || c.id)} — 性能</div>
+        <div class="chara-stat-row"><span>攻撃力</span><strong>${Number(c.atk || 0).toLocaleString()}</strong></div>
+        <div class="chara-stat-row"><span>回復力</span><strong>${Number(c.heal || 0).toLocaleString()}</strong></div>
+        <div class="chara-stat-row"><span>技</span><strong>${escapeHtml(c.skillName || "-")}</strong></div>
+        <div class="chara-skill-box">${escapeHtml(skillDesc)}</div>
+        <div class="chara-action-pair">
+          <button type="button" class="chara-kenjo-btn" onclick="kenjoChara('${escapeHtml(c.id)}')">献上（+${KENJO_CP_PER_CHARA} CP）</button>
+          <button type="button" class="chara-train-btn" onclick="openCharaTrainingUndecided()">育成（未定）</button>
+        </div>
+        ${msgHtml}
+      `;
+    }
+
+    // ==================== その他・設定（情報初期化・長押し） ====================
+    const RESET_HOLD_MS = 1500;
+    let resetHoldTimer = null;
+    let resetHoldRaf = null;
+    let resetHoldStart = 0;
+
+    function toggleOtherSettings() {
+      const panel = document.getElementById("other-settings-panel");
+      const arrow = document.getElementById("other-settings-arrow");
+      if (!panel) return;
+      const isOpen = panel.style.display !== "none";
+      panel.style.display = isOpen ? "none" : "block";
+      if (arrow) arrow.textContent = isOpen ? "▼" : "▲";
+      if (isOpen) {
+        cancelResetHold(true);
+      } else {
+        bindResetHoldButton();
+      }
+    }
+
+    function setResetMsg(text) {
+      const el = document.getElementById("reset-all-msg");
+      if (el) el.textContent = text || "";
+    }
+
+    function resetHoldVisual(ratio) {
+      const fill = document.getElementById("reset-hold-fill");
+      const label = document.getElementById("reset-hold-label");
+      const clamped = Math.max(0, Math.min(1, ratio));
+      if (fill) fill.style.width = `${clamped * 100}%`;
+      if (label) {
+        const remain = Math.max(0.1, Math.ceil((1 - clamped) * (RESET_HOLD_MS / 1000) * 10) / 10);
+        label.textContent = clamped > 0 ? `初期化中… ${remain}秒` : "情報初期化（長押し）";
+      }
+    }
+
+    function cancelResetHold(keepMsg = false) {
+      if (resetHoldTimer) {
+        clearTimeout(resetHoldTimer);
+        resetHoldTimer = null;
+      }
+      if (resetHoldRaf) {
+        cancelAnimationFrame(resetHoldRaf);
+        resetHoldRaf = null;
+      }
+      resetHoldStart = 0;
+      resetHoldVisual(0);
+      if (!keepMsg) {
+        setResetMsg("途中で離したため中止しました。");
+      }
+    }
+
+    function executeAllDataReset() {
+      cancelResetHold(true);
+
+      const keysToRemove = [
+        OWNED_CHARA_STORAGE_KEY,
+        CP_STORAGE_KEY,
+        KADAI_READ_STORAGE_KEY,
+        CHABUMI_READ_IDS_STORAGE_KEY,
+        STAGE_TRIED_STORAGE_KEY,
+        CHABUMI_STORAGE_KEY,
+        "saisen_gacha_bag_v1",
+        "saisen_ticket_v1",
+        "saisen_tickets_v1",
+        "saisen_selected_ticket_v1"
+      ];
+
+      try {
+        Object.keys(localStorage).forEach((k) => {
+          if (k.startsWith("saisen_") && k !== "saisen_admin_pass_v1") {
+            localStorage.removeItem(k);
+          }
+        });
+      } catch (e) {}
+      keysToRemove.forEach((k) => {
+        try { localStorage.removeItem(k); } catch (e) {}
+      });
+
+      if (typeof gachaAlpha === "number") gachaAlpha = 100;
+      if (typeof ownedCharas === "object" && ownedCharas) {
+        Object.keys(ownedCharas).forEach((k) => delete ownedCharas[k]);
+      }
+      if (Array.isArray(typeof gachaHistory !== "undefined" ? gachaHistory : null)) {
+        gachaHistory.length = 0;
+      }
+      if (Array.isArray(typeof gachaBagIds !== "undefined" ? gachaBagIds : null)) {
+        gachaBagIds.length = 0;
+      }
+
+      selectedCharaId = null;
+      editingChabumiId = null;
+      activeSpiritId = null;
+      eclipseUnlockedByAdmin = false;
+      Object.keys(clearedSpirits).forEach((k) => { clearedSpirits[k] = false; });
+
+      clearCharaFeedbackNow();
+      clearWaGachaStageNow();
+      refreshCpDisplays();
+      renderCharaListScreen();
+      renderChabumiAdminList();
+      renderChabumiViewScreen();
+      renderTenreiScreen();
+      refreshUnreadBadges();
+      refreshStageNewBadges();
+      if (typeof updateGachaDisplay === "function") updateGachaDisplay();
+      if (typeof refreshTicketsUI === "function") refreshTicketsUI();
+
+      setResetMsg("情報を初期化しました。");
+    }
+
+    function bindResetHoldButton() {
+      const btn = document.getElementById("reset-all-hold-btn");
+      if (!btn || btn.dataset.bound) return;
+      btn.dataset.bound = "1";
+
+      const step = () => {
+        if (!resetHoldStart) return;
+        const ratio = (performance.now() - resetHoldStart) / RESET_HOLD_MS;
+        resetHoldVisual(ratio);
+        if (ratio < 1) {
+          resetHoldRaf = requestAnimationFrame(step);
+        }
+      };
+
+      btn.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        cancelResetHold(true);
+        setResetMsg("そのまま長押ししてください…");
+        resetHoldStart = performance.now();
+        resetHoldRaf = requestAnimationFrame(step);
+        resetHoldTimer = setTimeout(executeAllDataReset, RESET_HOLD_MS);
+      });
+
+      ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => {
+        btn.addEventListener(ev, () => {
+          if (resetHoldStart) cancelResetHold(false);
+        });
+      });
+    }
+
+    // ==================== 未読管理（課題・その他/茶文） ====================
+    const KADAI_READ_STORAGE_KEY = "saisen_kadai_has_unread_v1";
+    const CHABUMI_READ_IDS_STORAGE_KEY = "saisen_chabumi_read_ids_v1";
+
+    function hasUnreadKadai() {
+      try {
+        const raw = localStorage.getItem(KADAI_READ_STORAGE_KEY);
+        if (raw === null) return true;
+        return raw === "1";
+      } catch (e) {
+        return true;
+      }
+    }
+
+    function markKadaiAsRead() {
+      try {
+        localStorage.setItem(KADAI_READ_STORAGE_KEY, "0");
+      } catch (e) {}
+      refreshUnreadBadges();
+    }
+
+    function loadReadChabumiIds() {
+      try {
+        const raw = localStorage.getItem(CHABUMI_READ_IDS_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveReadChabumiIds(ids) {
+      try {
+        localStorage.setItem(CHABUMI_READ_IDS_STORAGE_KEY, JSON.stringify(ids));
+      } catch (e) {}
+    }
+
+    function isChabumiUnread(item) {
+      if (!item || !item.id) return false;
+      const readIds = loadReadChabumiIds();
+      return !readIds.includes(item.id);
+    }
+
+    function hasUnreadChabumi() {
+      const list = loadChabumiList();
+      return list.some((item) => isChabumiUnread(item));
+    }
+
+    function markAllVisibleChabumiAsRead() {
+      const list = loadChabumiList();
+      const readIds = loadReadChabumiIds();
+      const currentIds = list.map((item) => item.id);
+      const merged = Array.from(new Set([...readIds.filter((id) => currentIds.includes(id)), ...currentIds]));
+      saveReadChabumiIds(merged);
+      refreshUnreadBadges();
+    }
+
+    function refreshUnreadBadges() {
+      const kadaiDot = document.getElementById("home-kadai-dot");
+      const otherDot = document.getElementById("home-other-dot");
+      const chabumiDot = document.getElementById("other-chabumi-dot");
+
+      const kadaiUnread = hasUnreadKadai();
+      const chabumiUnread = hasUnreadChabumi();
+
+      if (kadaiDot) kadaiDot.style.display = kadaiUnread ? "inline-block" : "none";
+      if (chabumiDot) chabumiDot.style.display = chabumiUnread ? "inline-block" : "none";
+      if (otherDot) otherDot.style.display = chabumiUnread ? "inline-block" : "none";
+    }
+
+    function openKadaiScreen() {
+      markKadaiAsRead();
+      goScreen("screen-kadai");
+    }
+
+    function openOtherScreen() {
+      refreshUnreadBadges();
+      bindResetHoldButton();
+      goScreen("screen-other");
+    }
+
+    function openChabumiViewScreen() {
+      renderChabumiViewScreen();
+      markAllVisibleChabumiAsRead();
+      goScreen("screen-chabumi-view");
+    }
+
+    // ==================== 舞台の未挑戦管理（Newバッジ） ====================
+    const STAGE_TRIED_STORAGE_KEY = "saisen_stage_tried_v1";
+
+    function loadTriedStages() {
+      try {
+        const raw = localStorage.getItem(STAGE_TRIED_STORAGE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveTriedStages(mapObj) {
+      try {
+        localStorage.setItem(STAGE_TRIED_STORAGE_KEY, JSON.stringify(mapObj));
+      } catch (e) {}
+    }
+
+    function isStageNew(stageId) {
+      if (stageId === "eclipse_sun" || stageId === "eclipse_moon") {
+        if (!areAllFourSpiritsCleared()) return false;
+      }
+      const tried = loadTriedStages();
+      return !tried[stageId];
+    }
+
+    function markStageTried(stageId) {
+      if (!stageId) return;
+      const tried = loadTriedStages();
+      tried[stageId] = true;
+      saveTriedStages(tried);
+      refreshStageNewBadges();
+    }
+
+    function isTeibanCategoryNew() {
+      return isStageNew("teiban_1");
+    }
+
+    function isTenreiCategoryNew() {
+      const fourNew = ["spirit_shuu", "spirit_reppu", "spirit_heki", "spirit_miyuki"].some((id) => isStageNew(id));
+      const eclipseNew = areAllFourSpiritsCleared() && (isStageNew("eclipse_sun") || isStageNew("eclipse_moon"));
+      return fourNew || eclipseNew;
+    }
+
+    function isUraCategoryNew() {
+      return isTenreiCategoryNew();
+    }
+
+    function isTokushuCategoryNew() {
+      return isStageNew("tokushu_shirendo") || isStageNew("tokushu_korin");
+    }
+
+    function isAnyStageNew() {
+      return isTeibanCategoryNew() || isUraCategoryNew() || isTokushuCategoryNew();
+    }
+
+    function setBadgeVisible(elId, visible) {
+      const el = document.getElementById(elId);
+      if (el) {
+        el.style.display = visible ? "inline-block" : "none";
+      }
+    }
+
+    function refreshStageNewBadges() {
+      setBadgeVisible("home-stage-new", isAnyStageNew());
+      setBadgeVisible("stage-cat-teiban-new", isTeibanCategoryNew());
+      setBadgeVisible("stage-cat-ura-new", isUraCategoryNew());
+      setBadgeVisible("stage-cat-tenrei-new", isTenreiCategoryNew());
+      setBadgeVisible("stage-cat-tokushu-new", isTokushuCategoryNew());
+
+      setBadgeVisible("stage-new-teiban_1", isStageNew("teiban_1"));
+      setBadgeVisible("stage-new-tokushu_shirendo", isStageNew("tokushu_shirendo"));
+      setBadgeVisible("stage-new-tokushu_korin", isStageNew("tokushu_korin"));
+      setBadgeVisible("stage-new-eclipse_sun", isStageNew("eclipse_sun"));
+      setBadgeVisible("stage-new-eclipse_moon", isStageNew("eclipse_moon"));
+    }
+
+    function openStagesScreen() {
+      refreshStageNewBadges();
+      goScreen("screen-stages");
+    }
+
+    function openTeibanScreen() {
+      refreshStageNewBadges();
+      goScreen("screen-teiban");
+    }
+
+    function openUraScreen() {
+      refreshStageNewBadges();
+      goScreen("screen-ura");
+    }
+
+    function openTokushuScreen() {
+      refreshStageNewBadges();
+      goScreen("screen-tokushu");
+    }
+
+    function onSelectTokushuStage(stageId) {
+      markStageTried(stageId);
+      openUndecided();
+    }
+
+    function onSelectEclipseStage(stageId) {
+      markStageTried(stageId);
+      openUndecided();
+    }
+
+    // ==================== 茶文システム（奥の間で完結・最新5件・日付付き） ====================
+    const CHABUMI_STORAGE_KEY = "saisen_chabumi_list_v1";
+    const CHABUMI_MAX_COUNT = 5;
+    let editingChabumiId = null;
+
+    function formatTodayDate() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}/${m}/${d}`;
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function loadChabumiList() {
+      try {
+        const raw = localStorage.getItem(CHABUMI_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.slice(0, CHABUMI_MAX_COUNT);
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveChabumiList(list) {
+      const trimmed = list.slice(0, CHABUMI_MAX_COUNT);
+      try {
+        localStorage.setItem(CHABUMI_STORAGE_KEY, JSON.stringify(trimmed));
+      } catch (e) {}
+      return trimmed;
+    }
+
+    function setChabumiAdminMsg(msg) {
+      const el = document.getElementById("chabumi-admin-msg");
+      if (el) el.textContent = msg || "";
+    }
+
+    function submitChabumi() {
+      const inputEl = document.getElementById("chabumi-input");
+      if (!inputEl) return;
+
+      const text = inputEl.value.trim();
+      if (!text) {
+        setChabumiAdminMsg("茶文を入力してください。");
+        return;
+      }
+
+      let list = loadChabumiList();
+
+      if (editingChabumiId !== null) {
+        list = list.map((item) => {
+          if (item.id === editingChabumiId) {
+            return {
+              ...item,
+              text,
+              date: formatTodayDate()
+            };
+          }
+          return item;
+        });
+        editingChabumiId = null;
+        inputEl.value = "";
+        updateChabumiEditorMode();
+        saveChabumiList(list);
+        renderChabumiAdminList();
+        renderChabumiViewScreen();
+        refreshUnreadBadges();
+        setChabumiAdminMsg("茶文を変更しました。");
+        return;
+      }
+
+      const newItem = {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        text,
+        date: formatTodayDate()
+      };
+
+      list.unshift(newItem);
+      let removedCount = 0;
+      if (list.length > CHABUMI_MAX_COUNT) {
+        removedCount = list.length - CHABUMI_MAX_COUNT;
+        list = list.slice(0, CHABUMI_MAX_COUNT);
+      }
+
+      saveChabumiList(list);
+      inputEl.value = "";
+      renderChabumiAdminList();
+      renderChabumiViewScreen();
+      refreshUnreadBadges();
+
+      if (removedCount > 0) {
+        setChabumiAdminMsg(`茶文を送りました（5件を超えたため古い茶文を${removedCount}件削除）。`);
+      } else {
+        setChabumiAdminMsg(`茶文を送りました（現在 ${list.length} / ${CHABUMI_MAX_COUNT} 件）。`);
+      }
+    }
+
+    function startEditChabumi(id) {
+      const list = loadChabumiList();
+      const target = list.find((item) => item.id === id);
+      const inputEl = document.getElementById("chabumi-input");
+      if (!target || !inputEl) return;
+
+      editingChabumiId = id;
+      inputEl.value = target.text;
+      inputEl.focus();
+      updateChabumiEditorMode();
+      setChabumiAdminMsg(`${target.date} の茶文を変更中です。`);
+    }
+
+    function cancelEditChabumi() {
+      const inputEl = document.getElementById("chabumi-input");
+      editingChabumiId = null;
+      if (inputEl) inputEl.value = "";
+      updateChabumiEditorMode();
+      setChabumiAdminMsg("変更をやめました。");
+    }
+
+    function updateChabumiEditorMode() {
+      const submitBtn = document.getElementById("chabumi-submit-btn");
+      const cancelBtn = document.getElementById("chabumi-cancel-btn");
+      if (submitBtn) {
+        submitBtn.textContent = editingChabumiId !== null ? "変更を確定" : "茶文を送る";
+      }
+      if (cancelBtn) {
+        cancelBtn.style.display = editingChabumiId !== null ? "inline-block" : "none";
+      }
+    }
+
+    function deleteChabumi(id) {
+      let list = loadChabumiList();
+      list = list.filter((item) => item.id !== id);
+      if (editingChabumiId === id) {
+        editingChabumiId = null;
+        const inputEl = document.getElementById("chabumi-input");
+        if (inputEl) inputEl.value = "";
+        updateChabumiEditorMode();
+      }
+      saveChabumiList(list);
+      renderChabumiAdminList();
+      renderChabumiViewScreen();
+      refreshUnreadBadges();
+      setChabumiAdminMsg(`茶文を削除しました（現在 ${list.length} / ${CHABUMI_MAX_COUNT} 件）。`);
+    }
+
+    function renderChabumiAdminList() {
+      const listEl = document.getElementById("chabumi-admin-list");
+      const headEl = document.getElementById("chabumi-admin-heading");
+      if (!listEl) return;
+
+      const list = loadChabumiList();
+      if (headEl) {
+        headEl.textContent = `茶文（現在 ${list.length} / ${CHABUMI_MAX_COUNT} 件・日付自動付与）`;
+      }
+
+      if (list.length === 0) {
+        listEl.innerHTML = `<div class="gacha-empty">まだ茶文はありません。</div>`;
+        return;
+      }
+
+      listEl.innerHTML = list.map((item, idx) => `
+        <div class="chabumi-card">
+          <div class="chabumi-card-head">
+            <span>第${idx + 1}信</span>
+            <span>${escapeHtml(item.date)}</span>
+          </div>
+          <div class="chabumi-card-text">${escapeHtml(item.text)}</div>
+          <div class="chabumi-card-btns">
+            <button type="button" class="chabumi-mini-btn" onclick="startEditChabumi('${item.id}')">変更</button>
+            <button type="button" class="chabumi-mini-btn del" onclick="deleteChabumi('${item.id}')">削除</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderChabumiViewScreen() {
+      const viewListEl = document.getElementById("chabumi-view-list");
+      if (!viewListEl) return;
+
+      const list = loadChabumiList();
+      if (list.length === 0) {
+        viewListEl.innerHTML = `<div class="gacha-empty">まだ茶文はありません。</div>`;
+        return;
+      }
+
+      viewListEl.innerHTML = list.map((item, idx) => {
+        const unread = isChabumiUnread(item);
+        return `
+          <div class="chabumi-card${unread ? " is-unread" : ""}">
+            <div class="chabumi-card-head">
+              <span>第${idx + 1}信${unread ? ' <span class="unread-dot" style="margin-left:4px;"></span>' : ""}</span>
+              <span>${escapeHtml(item.date)}</span>
+            </div>
+            <div class="chabumi-card-text">${escapeHtml(item.text)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==================== 天霊の聖域：四霊のクリア状態管理（勝利でクリア） ====================
+    const FOUR_SPIRITS = [
+      { id: "shuu", name: "驟雨の霊", stageKey: "spirit_shuu" },
+      { id: "reppu", name: "烈風の霊", stageKey: "spirit_reppu" },
+      { id: "heki", name: "霹靂の霊", stageKey: "spirit_heki" },
+      { id: "miyuki", name: "深雪の霊", stageKey: "spirit_miyuki" }
+    ];
+
+    const clearedSpirits = {
+      shuu: false,
+      reppu: false,
+      heki: false,
+      miyuki: false
+    };
+
+    let activeSpiritId = null;
+    let eclipseUnlockedByAdmin = false;
+    let currentScreenId = "screen-home";
+    let currentStageMeta = { cost: 1, teaNote: "一煎" };
+
+    function areAllFourSpiritsCleared() {
+      if (eclipseUnlockedByAdmin) return true;
+      return FOUR_SPIRITS.every((s) => clearedSpirits[s.id]);
+    }
+
+    window.onBattleVictory = function () {
+      if (activeSpiritId && Object.prototype.hasOwnProperty.call(clearedSpirits, activeSpiritId)) {
+        clearedSpirits[activeSpiritId] = true;
+        activeSpiritId = null;
+        renderTenreiScreen();
+        refreshStageNewBadges();
+      }
+    };
+
+    function watchEnemyHpForVictory() {
+      const enemyHpEl = document.getElementById("enemy-hp");
+      if (!enemyHpEl) return;
+
+      const checkHp = () => {
+        if (!activeSpiritId) return;
+        const cleaned = String(enemyHpEl.textContent || "").replace(/,/g, "");
+        const hpNum = Number(cleaned);
+        if (!Number.isNaN(hpNum) && hpNum <= 0) {
+          window.onBattleVictory();
+        }
+      };
+
+      const observer = new MutationObserver(checkHp);
+      observer.observe(enemyHpEl, { childList: true, characterData: true, subtree: true });
+    }
+
+    function renderTenreiScreen() {
+      const listEl = document.getElementById("tenrei-four-list");
+      const eclipseEl = document.getElementById("tenrei-eclipse-area");
+      if (!listEl) return;
+
+      listEl.innerHTML = FOUR_SPIRITS.map((spirit) => {
+        const isCleared = !!clearedSpirits[spirit.id];
+        const statusText = isCleared ? "勝利済" : "未勝利";
+        const badgeClass = isCleared ? "stage-badge cleared" : "stage-badge";
+        const showNew = isStageNew(spirit.stageKey);
+        return `
+          <div class="stage-card" onclick="onSelectFourSpirit('${spirit.id}')">
+            <div class="stage-card-title">${spirit.name}</div>
+            <span class="card-right-group">
+              ${showNew ? '<span class="new-tag">New</span>' : ""}
+              <span class="${badgeClass}">${statusText}</span>
+            </span>
+          </div>
+        `;
+      }).join("");
+
+      if (eclipseEl) {
+        eclipseEl.style.display = areAllFourSpiritsCleared() ? "block" : "none";
+      }
+      refreshStageNewBadges();
+    }
+
+    function onSelectFourSpirit(spiritId) {
+      const target = FOUR_SPIRITS.find((s) => s.id === spiritId);
+      if (!target) return;
+      activeSpiritId = spiritId;
+      startStageBattle(`天霊の聖域 — ${target.name}`, { cost: 1, teaNote: "聖域の霊気" }, "screen-tenrei", target.stageKey);
+    }
+
+    function unlockSunAndMoonFromAdmin() {
+      eclipseUnlockedByAdmin = true;
+      FOUR_SPIRITS.forEach((s) => {
+        clearedSpirits[s.id] = true;
+      });
+      renderTenreiScreen();
+      goScreen("screen-tenrei");
+    }
+
+    function openUndecided() {
+      const backBtn = document.getElementById("undecided-back-btn");
+      if (backBtn) {
+        if (currentScreenId === "screen-tenrei") {
+          backBtn.textContent = "← 天霊の聖域";
+          backBtn.onclick = () => goScreen("screen-tenrei");
+        } else if (currentScreenId === "screen-tokushu") {
+          backBtn.textContent = "← 特殊舞台";
+          backBtn.onclick = () => openTokushuScreen();
+        } else if (currentScreenId === "screen-gacha-select") {
+          backBtn.textContent = "← 我茶選択";
+          backBtn.onclick = () => goScreen("screen-gacha-select");
+        } else if (currentScreenId === "screen-shinentei") {
+          backBtn.textContent = "← 新縁亭";
+          backBtn.onclick = () => openShinenteiScreen();
+        } else {
+          backBtn.textContent = "← 舞台一覧";
+          backBtn.onclick = () => openStagesScreen();
+        }
+      }
+      goScreen("screen-undecided");
+    }
+
+    // ==================== 奥の院 α・CP・パスワード ====================
+    function setAdminActionMsg(msg) {
+      const el = document.getElementById("admin-action-msg");
+      if (el) el.textContent = msg || "";
+    }
+
+    function syncAlphaDisplay(newAlpha) {
+      const alphaEl = document.getElementById("gacha-alpha");
+      if (alphaEl && typeof newAlpha === "number") {
+        alphaEl.textContent = String(newAlpha);
+      }
+      if (typeof updateGachaDisplay === "function") {
+        updateGachaDisplay();
+      }
+    }
+
+    function getCurrentAlphaValue() {
+      if (typeof gachaAlpha === "number") {
+        return gachaAlpha;
+      }
+      const alphaEl = document.getElementById("gacha-alpha");
+      const parsed = alphaEl ? Number(alphaEl.textContent) : 0;
+      return Number.isNaN(parsed) ? 0 : parsed;
+    }
+
+    function applyAlphaValue(nextVal) {
+      const clamped = Math.max(0, Math.floor(nextVal));
+      if (typeof gachaAlpha === "number") {
+        gachaAlpha = clamped;
+      }
+      if (typeof updateGachaDisplay === "function") {
+        updateGachaDisplay();
+      } else {
+        syncAlphaDisplay(clamped);
+      }
+      return clamped;
+    }
+
+    function adminAddAlphaCustom() {
+      const inputEl = document.getElementById("admin-alpha-input");
+      if (!inputEl) return;
+      inputEl.blur();
+
+      const rawStr = String(inputEl.value || "").trim();
+      const num = Number(rawStr);
+      if (!rawStr || Number.isNaN(num) || num < 1 || num > 999) {
+        setAdminActionMsg("001〜999 の数値を入力してください。");
+        return;
+      }
+
+      const addAmount = Math.floor(num);
+      applyAlphaValue(getCurrentAlphaValue() + addAmount);
+
+      const padded = String(addAmount).padStart(3, "0");
+      setAdminActionMsg(`α を +${addAmount}（${padded}）追加しました。`);
+    }
+
+    function adminSetAlphaZero() {
+      applyAlphaValue(0);
+      setAdminActionMsg("α を 0 にしました。");
+    }
+
+    function refreshAdminPassView() {
+      const viewEl = document.getElementById("current-admin-pass-view");
+      if (viewEl && typeof getAdminPassword === "function") {
+        viewEl.textContent = getAdminPassword();
+      }
+    }
+
+    function goScreen(targetId) {
+      if (targetId !== "screen-gacha") {
+        clearWaGachaStageNow();
+      }
+      if (targetId !== "screen-chara-list") {
+        clearCharaFeedbackNow();
+      }
+      if (targetId !== "screen-other") {
+        cancelResetHold(true);
+      }
+      const screens = document.querySelectorAll(".screen");
+      screens.forEach((el) => {
+        el.classList.remove("active");
+      });
+      const target = document.getElementById(targetId);
+      if (target) {
+        currentScreenId = targetId;
+        target.classList.add("active");
+      } else if (screens.length > 0) {
+        screens[0].classList.add("active");
+      }
+      if (targetId === "screen-home") {
+        refreshUnreadBadges();
+        refreshStageNewBadges();
+      } else if (targetId === "screen-gacha") {
+        if (typeof refreshTicketsUI === "function") {
+          refreshTicketsUI();
+        }
+      } else if (targetId === "screen-admin") {
+        refreshAdminPassView();
+        renderChabumiAdminList();
+        if (typeof bindAdminTicketControls === "function") {
+          bindAdminTicketControls();
+        }
+      } else if (targetId === "screen-tenrei") {
+        renderTenreiScreen();
+      } else if (targetId === "screen-chabumi-view") {
+        renderChabumiViewScreen();
+      } else if (targetId === "screen-chara-list") {
+        renderCharaListScreen();
+      } else if (targetId === "screen-shinentei") {
+        refreshCpDisplays();
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function openPassGate() {
+      const inputEl = document.getElementById("gate-pass-input");
+      const errEl = document.getElementById("gate-error-msg");
+      if (inputEl) inputEl.value = "";
+      if (errEl) errEl.textContent = "";
+      goScreen("screen-passgate");
+    }
+
+    function checkPassGate() {
+      const inputEl = document.getElementById("gate-pass-input");
+      const errEl = document.getElementById("gate-error-msg");
+      if (!inputEl) return;
+
+      inputEl.blur();
+      const entered = inputEl.value.trim();
+      const expected = typeof getAdminPassword === "function" ? getAdminPassword() : "0000";
+
+      if (entered === expected) {
+        inputEl.value = "";
+        if (errEl) errEl.textContent = "";
+        refreshAdminPassView();
+        renderChabumiAdminList();
+        if (typeof renderAdminMessage === "function") {
+          renderAdminMessage("");
+        }
+        goScreen("screen-admin");
+      } else {
+        if (errEl) {
+          errEl.textContent = "パスワードが合いません。";
+        }
+      }
+    }
+
+    function saveNewAdminPass() {
+      const inputEl = document.getElementById("admin-pass-input");
+      if (!inputEl || typeof setAdminPassword !== "function") return;
+      inputEl.blur();
+      if (setAdminPassword(inputEl.value)) {
+        inputEl.value = "";
+        refreshAdminPassView();
+      }
+    }
+
+    function resetAdminPassDefault() {
+      if (typeof setAdminPassword === "function") {
+        setAdminPassword("0000");
+        refreshAdminPassView();
+        renderAdminMessage("パスワードを初期値「0000」に戻しました。");
+      }
+    }
+
+    function startStageBattle(stageName, meta = { cost: 1, teaNote: "一煎・薄め" }, returnScreenId = "screen-teiban", stageId = null) {
+      if (stageId) {
+        markStageTried(stageId);
+      }
+      currentStageMeta = meta;
+      if (typeof initGame === "function") {
+        initGame();
+      }
+      const titleEl = document.getElementById("battle-stage-title");
+      if (titleEl) {
+        titleEl.textContent = stageName;
+      }
+      const backBtn = document.getElementById("battle-back-btn");
+      if (backBtn) {
+        backBtn.onclick = () => {
+          if (returnScreenId === "screen-teiban") {
+            openTeibanScreen();
+          } else {
+            goScreen(returnScreenId);
+          }
+        };
+      }
+      goScreen("screen-battle");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      installWaGachaHook();
+      bindResetHoldButton();
+      refreshCpDisplays();
+      refreshAdminPassView();
+      renderTenreiScreen();
+      renderChabumiAdminList();
+      renderChabumiViewScreen();
+      renderCharaListScreen();
+      refreshUnreadBadges();
+      refreshStageNewBadges();
+      watchEnemyHpForVictory();
+      if (typeof bindAdminTicketControls === "function") {
+        bindAdminTicketControls();
+      }
+      if (typeof refreshTicketsUI === "function") {
+        refreshTicketsUI();
+      }
+    });
+  </script>
+</body>
+</html>
